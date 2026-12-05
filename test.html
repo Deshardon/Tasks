@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои дела</title>
+<style>
+body{font-family:-apple-system,sans-serif;background:#f4f5f7;padding:20px;margin:0}
+.box{max-width:400px;margin:0 auto;background:#fff;padding:18px;border-radius:16px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box;margin-bottom:10px}
+button{width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600}
+li{padding:12px 0;border-bottom:1px solid #eee;font-size:16px;list-style:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2 style="margin-top:0">⭐️ Мои задачи</h2>
+  <input id="inp" placeholder="Напиши задачу...">
+  <button onclick="if(inp.value){list.innerHTML+='<li>✅ '+inp.value+'</li>';inp.value=''}">Добавить</button>
+  <ul id="list" style="padding:0;margin:10px 0 0"></ul>
+</div>
+</body>
+</html>
