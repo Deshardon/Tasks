@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Конюшня</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--txt:#1d1d1f;--mut:#86868b;--acc:#2563eb;--bdr:#e5e7eb}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{background:var(--card);padding:12px 16px;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:19px;margin:0}
+.main{flex:1;overflow:auto;padding:14px 14px 90px}
+.bnav{background:var(--card);border-top:1px solid var(--bdr);display:flex;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.bi{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);padding:4px 0;cursor:pointer}
+.bi.act{color:var(--acc)}
+.bi span{display:block;font-size:19px;margin-bottom:2px}
+.pills{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.pill{padding:6px 11px;border-radius:9px;background:var(--card);font-size:12px;font-weight:600;border:1px solid var(--bdr);cursor:pointer}
+.pill.act{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--bdr)}
+.tbl-w{overflow-x:auto;background:var(--card);border-radius:12px;border:1px solid var(--bdr)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid var(--bdr);padding:5px;vertical-align:top}
+th{background:#f9fafb;font-weight:600;position:sticky;top:0;z-index:2}
+.hr{width:46px;text-align:center;color:var(--mut);font-weight:600;background:#f9fafb}
+.ev{padding:4px 6px;border-radius:6px;color:#fff;margin-bottom:3px;font-size:11px;line-height:1.25;cursor:pointer}
+.fab{position:fixed;right:20px;bottom:calc(68px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:26px;background:var(--acc);color:#fff;border:none;font-size:28px;box-shadow:0 4px 14px rgba(37,99,235,.35);z-index:20}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sh{background:#fff;width:100%;max-width:500px;border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-height:90dvh;overflow-y:auto}
+input,textarea,select{width:100%;padding:10px;border-radius:9px;border:1px solid var(--bdr);background:#f9fafb;font-size:14px;margin-bottom:9px}
+.btn{background:var(--acc);color:#fff;border:none;padding:10px 14px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer}
+.bg{background:#f3f4f6;color:var(--txt)}
+.hid{display:none!important}
+.abox{max-width:350px;margin:50px auto;background:#fff;padding:22px;border-radius:16px;border:1px solid var(--bdr)}
+</style>
+</head>
+<body>
+<div id="aV" class="abox"><h2 style="margin-top:0">Вход в конюшню</h2><input id="em" type="email" placeholder="Ваш Email"><input id="pw" type="password" placeholder="Пароль (от 6 символов)"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="auth('in')">Войти</button><button class="btn bg" style="flex:1" onclick="auth('up')">Регистрация</button></div><div id="aE" style="color:#ef4444;font-size:13px;margin-top:8px"></div></div>
+
+<div id="app" class="hid" style="display:flex;flex-direction:column;height:100%">
+  <div class="top"><h1 id="vT">📅 Расписание</h1><div style="display:flex;gap:10px;align-items:center"><span id="sS" style="font-size:12px;color:var(--mut);cursor:pointer" onclick="sync()">☁️ В сети</span><span style="font-size:12px;color:var(--mut);cursor:pointer" onclick="logout()">Выйти</span></div></div>
+  <div class="main" id="cnt"></div>
+  <button class="fab" onclick="onFab()">+</button>
+  <div class="bnav">
+    <div class="bi act" id="t-sched" onclick="setTab('sched')"><span>📅</span>Расписание</div>
+    <div class="bi" id="t-horses" onclick="setTab('horses')"><span>🐴</span>Лошади</div>
+    <div class="bi" id="t-vet" onclick="setTab('vet')"><span>🩺</span>Ветеринария</div>
+    <div class="bi" id="t-comp" onclick="setTab('comp')"><span>🏆</span>Турниры</div>
+  </div>
+</div>
+
+<div id="mS" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh">
+  <h3 id="msH" style="margin-top:0">Запись в расписание</h3>
+  <select id="sH"></select>
+  <div style="display:flex;gap:8px"><input id="sD" type="date"><input id="sT" type="time" value="10:00"></div>
+  <select id="sA"><option>🏇 Тренировка</option><option>⭕️ Корда</option><option>🚶 Шагалка / выгул</option><option>🏆 Старт</option><option>🩺 Ветпроцедура</option></select>
+  <input id="sN" placeholder="Заметка (тренер, высота, грунт...)">
+  <div style="display:flex;gap:8px"><button id="sDB" class="btn bg hid" style="color:#ef4444" onclick="delS()">Удалить</button><button class="btn" style="flex:1" onclick="svS()">Сохранить</button></div>
+</div></div>
+
+<div id="mH" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh">
+  <h3 id="mhH" style="margin-top:0">Лошадь</h3>
+  <input id="hN" placeholder="Кличка лошади">
+  <div style="display:flex;gap:8px"><input id="hY" placeholder="Год рожд. / порода"><input id="hC" type="color" value="#2563eb" style="width:70px;height:42px;padding:3px"></div>
+  <textarea id="hF" rows="2" placeholder="Кормление и подкормки (утро / обед / вечер)"></textarea>
+  <textarea id="hNo" rows="2" placeholder="Особенности, амуниция, ветзаметки"></textarea>
+  <div style="display:flex;gap:8px"><button id="hDB" class="btn bg hid" style="color:#ef4444" onclick="delH()">Удалить</button><button class="btn" style="flex:1" onclick="svH()">Сохранить</button></div>
+</div></div>
+
+<div id="mE" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh">
+  <h3 id="meH" style="margin-top:0">Событие</h3>
+  <select id="eH"></select>
+  <select id="eCat"></select>
+  <input id="eTi" placeholder="Название (например: Грипп-Столбняк / Высота 110)">
+  <div style="display:flex;gap:8px"><div style="flex:1"><small style="color:var(--mut)">Дата:</small><input id="eD" type="date"></div><div id="eNDw" style="flex:1"><small style="color:var(--mut)">След. срок:</small><input id="eND" type="date"></div></div>
+  <input id="eR" class="hid" placeholder="Результат (место, ш.о., проценты)">
+  <input id="eNo" placeholder="Примечание">
+  <div style="display:flex;gap:8px"><button id="eDB" class="btn bg hid" style="color:#ef4444" onclick="delE()">Удалить</button><button class="btn" style="flex:1" onclick="svE()">Сохранить</button></div>
+</div></div>
+<body>
+<div id="aV" class="abox"><h2 style="margin-top:0">Вход в конюшню</h2><input id="em" type="email" placeholder="Ваш Email"><input id="pw" type="password" placeholder="Пароль (от 6 символов)"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="auth('in')">Войти</button><button class="btn bg" style="flex:1" onclick="auth('up')">Регистрация</button></div><div id="aE" style="color:#ef4444;font-size:13px;margin-top:8px"></div></div>
+
+<div id="app" class="hid" style="display:flex;flex-direction:column;height:100%">
+  <div class="top"><h1 id="vT">📅 Расписание</h1><div style="display:flex;gap:10px;align-items:center"><span id="sS" style="font-size:12px;color:var(--mut);cursor:pointer" onclick="sync()">☁️ В сети</span><span style="font-size:12px;color:var(--mut);cursor:pointer" onclick="logout()">Выйти</span></div></div>
+  <div class="main" id="cnt"></div>
+  <button class="fab" onclick="onFab()">+</button>
+  <div class="bnav">
+    <div class="bi act" id="t-sched" onclick="setTab('sched')"><span>📅</span>Расписание</div>
+    <div class="bi" id="t-horses" onclick="setTab('horses')"><span>🐴</span>Лошади</div>
+    <div class="bi" id="t-vet" onclick="setTab('vet')"><span>🩺</span>Ветеринария</div>
+    <div class="bi" id="t-comp" onclick="setTab('comp')"><span>🏆</span>Турниры</div>
+  </div>
+</div>
+
+<div id="mS" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh">
+  <h3 id="msH" style="margin-top:0">Запись в расписание</h3>
+  <select id="sH"></select>
+  <div style="display:flex;gap:8px"><input id="sD" type="date"><input id="sT" type="time" value="10:00"></div>
+  <select id="sA"><option>🏇 Тренировка</option><option>⭕️ Корда</option><option>🚶 Шагалка / выгул</option><option>🏆 Старт</option><option>🩺 Ветпроцедура</option></select>
+  <input id="sN" placeholder="Заметка (тренер, высота, грунт...)">
+  <div style="display:flex;gap:8px"><button id="sDB" class="btn bg hid" style="color:#ef4444" onclick="delS()">Удалить</button><button class="btn" style="flex:1" onclick="svS()">Сохранить</button></div>
+</div></div>
+
+<div id="mH" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh">
+  <h3 id="mhH" style="margin-top:0">Лошадь</h3>
+  <input id="hN" placeholder="Кличка лошади">
+  <div style="display:flex;gap:8px"><input id="hY" placeholder="Год рожд. / порода"><input id="hC" type="color" value="#2563eb" style="width:70px;height:42px;padding:3px"></div>
+  <textarea id="hF" rows="2" placeholder="Кормление и подкормки (утро / обед / вечер)"></textarea>
+  <textarea id="hNo" rows="2" placeholder="Особенности, амуниция, ветзаметки"></textarea>
+  <div style="display:flex;gap:8px"><button id="hDB" class="btn bg hid" style="color:#ef4444" onclick="delH()">Удалить</button><button class="btn" style="flex:1" onclick="svH()">Сохранить</button></div>
+</div></div>
+
+<div id="mE" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh">
+  <h3 id="meH" style="margin-top:0">Событие</h3>
+  <select id="eH"></select>
+  <select id="eCat"></select>
+  <input id="eTi" placeholder="Название (например: Грипп-Столбняк / Высота 110)">
+  <div style="display:flex;gap:8px"><div style="flex:1"><small style="color:var(--mut)">Дата:</small><input id="eD" type="date"></div><div id="eNDw" style="flex:1"><small style="color:var(--mut)">След. срок:</small><input id="eND" type="date"></div></div>
+  <input id="eR" class="hid" placeholder="Результат (место, ш.о., проценты)">
+  <input id="eNo" placeholder="Примечание">
+  <div style="display:flex;gap:8px"><button id="eDB" class="btn bg hid" style="color:#ef4444" onclick="delE()">Удалить</button><button class="btn" style="flex:1" onclick="svE()">Сохранить</button></div>
+</div></div>
+<script>
+var U='https://dxjhadppxholxympniqp.'+'supabase.co',K='sb_publishable_HdIxYSg5RsYDISWOIP2OPw_dGF_k7Rh';
+var tk=localStorage.getItem('h_tk')||'',uid_=localStorage.getItem('h_uid')||'',tab='sched',wk=0,flt='all',cHorse=null,edId=null;
+var db=JSON.parse(localStorage.getItem('h_db1')||'{"horses":[],"schedule":[],"events":[]}');
+function svL(){localStorage.setItem('h_db1',JSON.stringify(db))}
+function uid(){return crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()}
+function hd(j){var h={'apikey':K,'Authorization':'Bearer '+(tk||K)};if(j)h['Content-Type']='application/json';return h}
+function tdS(){return new Date().toISOString().split('T')[0]}
+
+if(tk&&uid_)stApp();
+
+async function auth(m){
+  aE.innerText='Подключаемся...';
+  var ep=m==='in'?'/auth/v1/token?grant_type=password':'/auth/v1/signup';
+  try{
+    var r=await fetch(U+ep,{method:'POST',headers:hd(1),body:JSON.stringify({email:em.value.trim(),password:pw.value})});
+    var d=await r.json();
+    if(d.error_description||d.msg||d.error){aE.innerText=d.error_description||d.msg||d.error;return}
+    if(d.access_token){tk=d.access_token;uid_=d.user.id;localStorage.setItem('h_tk',tk);localStorage.setItem('h_uid',uid_);aE.innerText='';stApp()}
+    else aE.innerText='Проверьте почту или отключите Confirm email в Supabase';
+  }catch(e){aE.innerText='Ошибка сети: '+e.message}
+}
+function logout(){localStorage.removeItem('h_tk');localStorage.removeItem('h_uid');location.reload()}
+function stApp(){aV.classList.add('hid');app.classList.remove('hid');rnd();sync();window.addEventListener('online',sync)}
+
+async function sync(){
+  if(!navigator.onLine||!tk){sS.innerText='📴 Офлайн';return}
+  sS.innerText='🔄 Синхр...';
+  try{
+    var hUp=Object.assign(hd(1),{'Prefer':'resolution=merge-duplicates'});
+    if(db.horses.length)await fetch(U+'/rest/v1/horses',{method:'POST',headers:hUp,body:JSON.stringify(db.horses.map(function(x){return Object.assign({},x,{user_id:uid_})}))});
+    if(db.schedule.length)await fetch(U+'/rest/v1/schedule',{method:'POST',headers:hUp,body:JSON.stringify(db.schedule.map(function(x){return Object.assign({},x,{user_id:uid_})}))});
+    if(db.events.length)await fetch(U+'/rest/v1/horse_events',{method:'POST',headers:hUp,body:JSON.stringify(db.events.map(function(x){return Object.assign({},x,{user_id:uid_})}))});
+    var res=await Promise.all([fetch(U+'/rest/v1/horses?select=*',{headers:hd()}),fetch(U+'/rest/v1/schedule?select=*',{headers:hd()}),fetch(U+'/rest/v1/horse_events?select=*',{headers:hd()})]);
+    if(res[0].status===401)return logout();
+    var d1=await res[0].json(),d2=await res[1].json(),d3=await res[2].json();
+    if(Array.isArray(d1))db.horses=mrg(db.horses,d1);
+    if(Array.isArray(d2))db.schedule=mrg(db.schedule,d2);
+    if(Array.isArray(d3))db.events=mrg(db.events,d3);
+    svL();rnd();sS.innerText='☁️ В сети';
+  }catch(e){sS.innerText='📴 Офлайн'}
+}
+function mrg(l,r){var m=new Map();l.forEach(function(x){m.set(x.id,x)});r.forEach(function(x){if(!m.has(x.id)||x.updated_at>=m.get(x.id).updated_at)m.set(x.id,x)});return Array.from(m.values())}
+
+function setTab(t){tab=t;flt='all';cHorse=null;['sched','horses','vet','comp'].forEach(function(x){document.getElementById('t-'+x).classList.toggle('act',x===t)});rnd()}
+function wkDays(off){var n=new Date(),d=n.getDay()||7,m=new Date(n);m.setDate(n.getDate()-d+1+off*7);var a=[];for(var i=0;i<7;i++){var x=new Date(m);x.setDate(m.getDate()+i);a.push(x.toISOString().split('T')[0])}return a}
+
+function rnd(){
+  cnt.innerHTML='';
+  var hs=db.horses.filter(function(x){return!x.deleted}),sc=db.schedule.filter(function(x){return!x.deleted}),ev=db.events.filter(function(x){return!x.deleted}),td=tdS();
+  if(tab==='sched'){
+    vT.innerText='📅 Расписание';
+    var ds=wkDays(wk),dn=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    var bar='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><button class="btn bg" style="padding:6px 11px" onclick="wk--;rnd()">← Пред.</button><b style="font-size:13px">'+ds[0].slice(5)+' — '+ds[6].slice(5)+'</b><button class="btn bg" style="padding:6px 11px" onclick="wk++;rnd()">След. →</button></div>';
+    var tb='<div class="tbl-w"><table><thead><tr><th class="hr">Час</th>'+ds.map(function(d,i){return'<th style="'+(d===td?'color:var(--acc);background:#eef2ff':'')+'">'+dn[i]+'<br>'+d.slice(8)+'.'+d.slice(5,7)+'</th>'}).join('')+'</tr></thead><tbody>';
+    for(var h=7;h<=21;h++){
+      var hs2=(h<10?'0':'')+h;
+      tb+='<tr><td class="hr">'+hs2+':00</td>'+ds.map(function(d){
+        var items=sc.filter(function(x){return x.day_date===d&&x.time_str.startsWith(hs2+':')}).sort(function(a,b){return a.time_str.localeCompare(b.time_str)});
+        return'<td onclick="opS(null,\''+d+'\',\''+hs2+':00\')">'+items.map(function(it){var hr=hs.find(function(z){return z.id===it.horse_id});return'<div class="ev" style="background:'+(hr?hr.color:'#2563eb')+'" onclick="event.stopPropagation();opS(\''+it.id+'\')"><b>'+it.time_str+'</b> '+(hr?hr.name:'?')+'<br>'+it.activity+'</div>'}).join('')+'</td>';
+      }).join('')+'</tr>';
+    }
+    cnt.innerHTML=bar+tb+'</tbody></table></div>';
+  }
+  else if(tab==='horses'){
+    if(!cHorse){
+      vT.innerText='🐴 Мои лошади';
+      cnt.innerHTML=hs.length?hs.map(function(h){return'<div class="card" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="cHorse=\''+h.id+'\';rnd()"><div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:50%;background:'+h.color+'"></span><div><b>'+h.name+'</b><div style="font-size:12px;color:var(--mut)">'+(h.birth_year||'Карточка лошади')+'</div></div></div><span>›</span></div>'}).join(''):'<div style="text-align:center;color:var(--mut);margin-top:40px">Нажмите + внизу, чтобы добавить первую лошадь</div>';
+    }else{
+      var h=hs.find(function(x){return x.id===cHorse});if(!h){cHorse=null;return rnd()}
+      vT.innerText='🐴 '+h.name;
+      var hEv=ev.filter(function(x){return x.horse_id===h.id}).sort(function(a,b){return b.event_date.localeCompare(a.event_date)});
+      var hSc=sc.filter(function(x){return x.horse_id===h.id}).sort(function(a,b){return b.day_date.localeCompare(a.day_date)}).slice(0,10);
+      cnt.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:10px"><button class="btn bg" style="padding:6px 10px" onclick="cHorse=null;rnd()">← Все лошади</button><button class="btn bg" style="padding:6px 10px" onclick="opH(\''+h.id+'\')">✏️ Изменить</button></div>'
+        +'<details class="card" open><summary style="font-weight:700;cursor:pointer">📋 Паспорт и кормление</summary><div style="font-size:13px;margin-top:8px;line-height:1.45"><b>Год / порода:</b> '+(h.birth_year||'—')+'<br><b>Кормление:</b> '+(h.feeding||'—')+'<br><b>Заметки:</b> '+(h.notes||'—')+'</div></details>'
+        +'<details class="card"><summary style="font-weight:700;cursor:pointer">🩺 Медкарта и турниры ('+hEv.length+')</summary><div style="margin-top:8px">'+(hEv.length?hEv.map(function(x){return'<div style="padding:6px 0;border-bottom:1px solid var(--bdr);font-size:13px"><b>'+x.category+': '+x.title+'</b> ('+x.event_date+')'+(x.next_date?' → След: '+x.next_date:'')+(x.result_text?' • Итог: '+x.result_text:'')+'</div>'}).join(''):'<small style="color:var(--mut)">Записей пока нет</small>')+'</div></details>'
+        +'<details class="card"><summary style="font-weight:700;cursor:pointer">🏇 Ближайшие тренировки ('+hSc.length+')</summary><div style="margin-top:8px">'+(hSc.length?hSc.map(function(x){return'<div style="padding:6px 0;border-bottom:1px solid var(--bdr);font-size:13px">'+x.day_date+' <b>'+x.time_str+'</b> — '+x.activity+'</div>'}).join(''):'<small style="color:var(--mut)">В расписании пусто</small>')+'</div></details>';
+    }
+  }else if(tab==='vet'||tab==='comp'){
+    var isV=tab==='vet';vT.innerText=isV?'🩺 Ветеринария':'🏆 Турниры';
+    var cats=isV?['all','💉 Вакцинация','🦷 Зубы','🔨 Ковка','💊 Глистогонное']:['all','📅 Заявка / План','🏅 Результат'];
+    var pills='<div class="pills">'+cats.map(function(c){return'<div class="pill '+(flt===c?'act':'')+'" onclick="flt=\''+c+'\';rnd()">'+(c==='all'?'Все':c)+'</div>'}).join('')+'</div>';
+    var list=ev.filter(function(x){return x.section===tab&&(flt==='all'||x.category===flt)}).sort(function(a,b){return(a.next_date||a.event_date).localeCompare(b.next_date||b.event_date)});
+    cnt.innerHTML=pills+(list.length?list.map(function(x){
+      var hr=hs.find(function(z){return z.id===x.horse_id});
+      var due=x.next_date&&x.next_date<=td;
+      return'<div class="card" style="cursor:pointer;border-left:4px solid '+(hr?hr.color:'#2563eb')+'" onclick="opE(\''+x.id+'\')"><div style="display:flex;justify-content:space-between"><b>'+(hr?hr.name:'Лошадь')+' • '+x.category+'</b><small style="color:var(--mut)">'+x.event_date+'</small></div><div style="font-size:14px;margin-top:4px">'+x.title+'</div>'+(x.next_date?'<div style="font-size:12px;margin-top:4px;font-weight:600;color:'+(due?'#ef4444':'#059669')+'">След. срок: '+x.next_date+(due?' ⚠️':'')+'</div>':'')+(x.result_text?'<div style="font-size:12px;margin-top:4px;color:var(--acc)">Итог: '+x.result_text+'</div>':'')+'</div>';
+    }).join(''):'<div style="text-align:center;color:var(--mut);margin-top:30px">Нажмите + внизу, чтобы добавить запись</div>');
+  }
+}
+
+function onFab(){if(tab==='horses')opH();else if(tab==='sched')opS();else opE()}
+function hOpts(){return db.horses.filter(function(x){return!x.deleted}).map(function(x){return'<option value="'+x.id+'">🐴 '+x.name+'</option>'}).join('')}
+
+function opS(id,d,tm){
+  if(!db.horses.filter(function(x){return!x.deleted}).length){alert('Сначала добавьте хотя бы одну лошадь во вкладке 🐴 Лошади');setTab('horses');opH();return}
+  edId=id||null;var it=id?db.schedule.find(function(x){return x.id===id}):null;
+  msH.innerText=it?'Изменить занятие':'Запись в расписание';
+  sH.innerHTML=hOpts();if(it)sH.value=it.horse_id;
+  sD.value=it?it.day_date:(d||tdS());sT.value=it?it.time_str:(tm||'10:00');
+  sA.value=it?it.activity:'🏇 Тренировка';sN.value=it?it.notes:'';
+  sDB.classList.toggle('hid',!it);mS.classList.remove('hid');
+}
+function svS(){
+  var ob={id:edId||uid(),horse_id:sH.value,day_date:sD.value||tdS(),time_str:sT.value||'10:00',activity:sA.value,notes:sN.value.trim(),updated_at:Date.now(),deleted:false};
+  if(edId){var i=db.schedule.findIndex(function(x){return x.id===edId});db.schedule[i]=ob}else db.schedule.push(ob);
+  svL();clM();rnd();sync();
+}
+function delS(){var x=db.schedule.find(function(z){return z.id===edId});if(x){x.deleted=true;x.updated_at=Date.now()}svL();clM();rnd();sync()}
+
+function opH(id){
+  edId=id||null;var it=id?db.horses.find(function(x){return x.id===id}):null;
+  mhH.innerText=it?'Редактировать лошадь':'Новая лошадь';
+  hN.value=it?it.name:'';hY.value=it?it.birth_year:'';hC.value=it?it.color:'#2563eb';
+  hF.value=it?it.feeding:'';hNo.value=it?it.notes:'';
+  hDB.classList.toggle('hid',!it);mH.classList.remove('hid');
+}
+function svH(){
+  if(!hN.value.trim())return;
+  var ob={id:edId||uid(),name:hN.value.trim(),birth_year:hY.value.trim(),color:hC.value,feeding:hF.value.trim(),notes:hNo.value.trim(),updated_at:Date.now(),deleted:false};
+  if(edId){var i=db.horses.findIndex(function(x){return x.id===edId});db.horses[i]=ob}else db.horses.push(ob);
+  svL();clM();rnd();sync();
+}
+function delH(){var x=db.horses.find(function(z){return z.id===edId});if(x&&confirm('Удалить лошадь?')){x.deleted=true;x.updated_at=Date.now();cHorse=null}svL();clM();rnd();sync()}
+
+function opE(id){
+  if(!db.horses.filter(function(x){return!x.deleted}).length){alert('Сначала добавьте лошадь во вкладке 🐴 Лошади');setTab('horses');opH();return}
+  edId=id||null;var it=id?db.events.find(function(x){return x.id===id}):null;
+  var isV=tab==='vet';meH.innerText=it?'Изменить запись':(isV?'Новая ветпроцедура':'Новый турнир');
+  eH.innerHTML=hOpts();if(it)eH.value=it.horse_id;else if(cHorse)eH.value=cHorse;
+  eCat.innerHTML=(isV?['💉 Вакцинация','🦷 Зубы','🔨 Ковка','💊 Глистогонное']:['📅 Заявка / План','🏅 Результат']).map(function(c){return'<option>'+c+'</option>'}).join('');
+  if(it)eCat.value=it.category;
+  eTi.value=it?it.title:'';eD.value=it?it.event_date:tdS();eND.value=it?it.next_date:'';
+  eR.value=it?it.result_text:'';eNo.value=it?it.notes:'';
+  eNDw.classList.toggle('hid',!isV);eR.classList.toggle('hid',isV);
+  eDB.classList.toggle('hid',!it);mE.classList.remove('hid');
+}
+function svE(){
+  if(!eTi.value.trim())return;
+  var ob={id:edId||uid(),horse_id:eH.value,section:tab,category:eCat.value,title:eTi.value.trim(),event_date:eD.value||tdS(),next_date:eND.value||'',result_text:eR.value.trim(),notes:eNo.value.trim(),updated_at:Date.now(),deleted:false};
+  if(edId){var i=db.events.findIndex(function(x){return x.id===edId});db.events[i]=ob}else db.events.push(ob);
+  svL();clM();rnd();sync();
+}
+function delE(){var x=db.events.find(function(z){return z.id===edId});if(x){x.deleted=true;x.updated_at=Date.now()}svL();clM();rnd();sync()}
+function clM(){mS.classList.add('hid');mH.classList.add('hid');mE.classList.add('hid')}
+</script>
+</body>
+</html>
+
