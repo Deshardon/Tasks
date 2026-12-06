@@ -170,8 +170,9 @@ function opE(id){
   eDB.classList.toggle('hid',!it);mE.classList.remove('hid');
 }
 function svE(){
-  if(!eTi.value.trim())return;
-  var ob={id:edId||uid(),horse_id:eH.value,section:tab,category:eCat.value,title:eTi.value.trim(),event_date:eD.value||tdS(),next_date:eND.value||'',result_text:eR.value.trim(),notes:eNo.value.trim(),updated_at:Date.now(),deleted:false};
+  if(!eTi.value.trim()){alert('Введите название процедуры');return}
+  if(!eH.value){alert('Сначала добавьте лошадь');return}
+  var ob={id:edId||uuid(),horse_id:eH.value,section:tab,category:eCat.value,title:eTi.value.trim(),event_date:eD.value||tdS(),next_date:eND.value||'',result_text:eR.value.trim(),notes:eNo.value.trim(),updated_at:Date.now(),deleted:false};
   if(edId){var i=db.events.findIndex(function(x){return x.id===edId});db.events[i]=ob}else db.events.push(ob);
   svL();clM();rnd();sync();
 }
