@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Things">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><rect x='23' y='23' width='54' height='54' rx='13' fill='none' stroke='%23ffffff' stroke-width='5.5'/><path d='M37 50l9 9 18-18' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<title>Things</title>
+<style>
+:root{--sb:#f4f5f7;--bg:#ffffff;--txt:#1f2328;--mut:#8c959f;--blue:#2563eb;--bdr:#e6e8eb}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);height:100dvh;display:flex;overflow:hidden;font-size:14px}
+.sb{width:248px;background:var(--sb);border-right:1px solid var(--bdr);display:flex;flex-direction:column;padding:14px 10px;overflow-y:auto;flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative}
+.top{padding:16px 24px 8px;display:flex;justify-content:space-between;align-items:center;max-width:780px;width:100%;margin:0 auto}
+.top h1{font-size:24px;font-weight:700;margin:0;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.cnt{flex:1;overflow-y:auto;padding:6px 24px 90px;max-width:780px;width:100%;margin:0 auto}
+.nav-i{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;cursor:pointer;color:var(--txt);font-size:13.5px;font-weight:500;margin-bottom:2px}
+.nav-i:hover{background:rgba(0,0,0,.04)}
+.nav-i.act{background:#e4e7ec;font-weight:600}
+.nav-i svg{width:16px;height:16px;flex-shrink:0}
+.cnt-b{margin-left:auto;font-size:12px;color:var(--mut);font-weight:500}
+.sec-h{font-size:11px;font-weight:600;color:var(--mut);padding:16px 10px 6px;display:flex;justify-content:space-between;align-items:center}
+.hdg{color:var(--blue);font-weight:600;font-size:14px;padding:18px 2px 6px;border-bottom:1px solid var(--bdr);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.sw-w{position:relative;overflow:hidden;border-radius:8px;background:#dc2626}
+.sw-del{position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:500;cursor:pointer}
+.row{position:relative;background:#fff;padding:9px 6px;display:flex;align-items:flex-start;gap:10px;transition:transform .2s ease;z-index:1;cursor:pointer;border-radius:8px}
+.row:hover{background:#f9fafb}
+.card-ed{background:#fff;border-radius:11px;padding:14px 16px;margin:8px 0;box-shadow:0 6px 24px rgba(15,23,42,.10),0 0 0 1px rgba(15,23,42,.06);z-index:5;position:relative}
+.chk{width:16px;height:16px;border-radius:4.5px;border:1.4px solid #b0b7c3;margin-top:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.chk.dn{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;background:#f1f3f5;color:#4b5563;font-size:11px;font-weight:500;cursor:pointer;border:1px solid transparent}
+.pill.act{background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe}
+.bbar{border-top:1px solid var(--bdr);background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:8px 20px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:16px}
+.bb-btn{background:none;border:none;color:#4b5563;font-size:13px;font-weight:500;padding:6px 12px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.bb-btn:hover{background:#f3f4f6;color:var(--txt)}
+input,textarea,select{width:100%;padding:7px 9px;border-radius:7px;border:1px solid var(--bdr);background:#f9fafb;font-size:13px;color:var(--txt);margin-bottom:6px}
+.ed-ti{border:none;background:transparent;font-size:15px;font-weight:600;padding:0;margin-bottom:4px;outline:none}
+.ed-no{border:none;background:transparent;font-size:13px;color:#4b5563;padding:0;margin-bottom:8px;outline:none;resize:none}
+.btn{background:var(--blue);color:#fff;border:none;padding:7px 13px;border-radius:7px;font-weight:500;font-size:12.5px;cursor:pointer}
+.bg{background:#f3f4f6;color:var(--txt)}
+.hid{display:none!important}
+.abox{max-width:340px;margin:80px auto;background:#fff;padding:26px;border-radius:14px;border:1px solid var(--bdr);box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.m-btn{display:none;background:none;border:none;font-size:18px;padding:4px;cursor:pointer;color:var(--txt)}
+@media(max-width:720px){.sb{position:fixed;inset:0 auto 0 0;z-index:40;transform:translateX(-100%);transition:transform .2s}.sb.op{transform:translateX(0)}.m-btn{display:block}.top,.cnt{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div id="aV" class="abox" style="width:100%"><h2 style="margin:0 0 6px;font-size:20px">Things</h2><p style="margin:0 0 16px;font-size:13px;color:var(--mut)">Офлайн-задачи и проекты с синхронизацией</p><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Пароль"><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1" onclick="auth('in')">Войти</button><button class="btn bg" style="flex:1" onclick="auth('up')">Регистрация</button></div><div id="aE" style="color:#dc2626;font-size:12px;margin-top:8px"></div></div>
+
+<div id="app" class="hid" style="display:flex;width:100%;height:100%">
+  <div id="sb" class="sb">
+    <div class="nav-i act" id="n-inbox" onclick="go('inbox')"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.7"><path d="M4 4h16v12l-4 4H8l-4-4V4z"/><path d="M4 13h5l2 2h2l2-2h5"/></svg>Входящие<span class="cnt-b" id="c-inbox"></span></div>
+    <div class="nav-i" id="n-today" onclick="go('today')"><svg viewBox="0 0 24 24" fill="#eab308" stroke="#ca8a04" stroke-width="1.4"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8 12 3"/></svg>Сегодня<span class="cnt-b" id="c-today"></span></div>
+    <div class="nav-i" id="n-upcoming" onclick="go('upcoming')"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Планы<span class="cnt-b" id="c-upcoming"></span></div>
+    <div class="nav-i" id="n-anytime" onclick="go('anytime')"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.7"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/></svg>Когда-нибудь</div>
+    <div class="nav-i" id="n-logbook" onclick="go('logbook')"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>Журнал</div>
+    <div class="sec-h"><span>Проекты и подпроекты</span><span style="cursor:pointer;font-size:16px;color:var(--txt)" onclick="newPrj()">+</span></div>
+    <div id="pTree"></div>
+    <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding-left:8px"><span id="sS" style="cursor:pointer" onclick="sync()">В сети</span><span style="cursor:pointer" onclick="logout()">Выйти</span></div>
+  </div>
+
+  <div class="main" onclick="if(event.target===this||event.target===cnt)expId=null,rnd()">
+    <div class="top">
+      <h1><button class="m-btn" onclick="event.stopPropagation();sb.classList.toggle('op')">☰</button><span id="vPie"></span><span id="vT">Входящие</span></h1>
+      <div style="display:flex;gap:6px;align-items:center"><input id="qIn" placeholder="Быстрый поиск" oninput="rnd()" style="width:140px;margin:0;padding:5px 9px;font-size:12px"><button id="pEdB" class="btn bg hid" style="padding:5px 9px;font-size:12px" onclick="edPrj()">Проект</button></div>
+    </div>
+    <div id="tBar" style="padding:2px 24px 6px;max-width:780px;width:100%;margin:0 auto;display:flex;gap:5px;flex-wrap:wrap"></div>
+    <div class="cnt" id="cnt"></div>
+    <div class="bbar">
+      <button class="bb-btn" onclick="addTask()"><b style="font-size:17px;color:var(--blue)">+</b> Новая задача</button>
+      <button id="hAddB" class="bb-btn hid" onclick="addHdg()"><b style="font-size:16px;color:var(--blue)">≡</b> Раздел</button>
+    </div>
+  </div>
+</div>
+<script>
+var U='https://dxjhadppxholxympniqp.'+'supabase.co',K='sb_publishable_HdIxYSg5RsYDISWOIP2OPw_dGF_k7Rh';
+var tk=localStorage.getItem('t_tk')||'',uid_=localStorage.getItem('t_uid')||'',curV='inbox',tagF='',expId=null,sx=0;
+var db=JSON.parse(localStorage.getItem('t_db2')||'{"projects":[],"tasks":[]}');
+function svL(){localStorage.setItem('t_db2',JSON.stringify(db))}
+function uuid(){return crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()}
+function hd(j){var h={'apikey':K,'Authorization':'Bearer '+(tk||K)};if(j)h['Content-Type']='application/json';return h}
+function tdS(){return new Date().toISOString().split('T')[0]}
+if(tk&&uid_)stApp();
+async function auth(m){
+  aE.innerText='Подключение...';
+  var ep=m==='in'?'/auth/v1/token?grant_type=password':'/auth/v1/signup';
+  try{
+    var r=await fetch(U+ep,{method:'POST',headers:hd(1),body:JSON.stringify({email:em.value.trim(),password:pw.value})});
+    var d=await r.json();
+    if(d.error_description||d.msg||d.error){aE.innerText=d.error_description||d.msg||d.error;return}
+    if(d.access_token){tk=d.access_token;uid_=d.user.id;localStorage.setItem('t_tk',tk);localStorage.setItem('t_uid',uid_);aE.innerText='';stApp()}
+    else aE.innerText='Проверьте почту или отключите Confirm email';
+  }catch(e){aE.innerText='Ошибка сети: '+e.message}
+}
+function logout(){localStorage.removeItem('t_tk');localStorage.removeItem('t_uid');location.reload()}
+function stApp(){aV.classList.add('hid');app.classList.remove('hid');rnd();sync();window.addEventListener('online',sync)}
+async function sync(){
+  if(!navigator.onLine||!tk){sS.innerText='Офлайн';return}
+  sS.innerText='Синхр...';
+  try{
+    var hUp=Object.assign(hd(1),{'Prefer':'resolution=merge-duplicates'});
+    if(db.projects.length)await fetch(U+'/rest/v1/projects',{method:'POST',headers:hUp,body:JSON.stringify(db.projects.map(function(x){return Object.assign({},x,{user_id:uid_})}))});
+    if(db.tasks.length)await fetch(U+'/rest/v1/tasks',{method:'POST',headers:hUp,body:JSON.stringify(db.tasks.map(function(x){return Object.assign({},x,{user_id:uid_})}))});
+    var res=await Promise.all([fetch(U+'/rest/v1/projects?select=*',{headers:hd()}),fetch(U+'/rest/v1/tasks?select=*',{headers:hd()})]);
+    if(res[0].status===401)return logout();
+    var d1=await res[0].json(),d2=await res[1].json();
+    if(Array.isArray(d1))db.projects=mrg(db.projects,d1);
+    if(Array.isArray(d2))db.tasks=mrg(db.tasks,d2);
+    svL();rnd();sS.innerText='В сети';
+  }catch(e){sS.innerText='Офлайн'}
+}
+function mrg(l,r){var m=new Map();l.forEach(function(x){m.set(x.id,x)});r.forEach(function(x){if(!m.has(x.id)||x.updated_at>=m.get(x.id).updated_at)m.set(x.id,x)});return Array.from(m.values())}
+function go(v){curV=v;tagF='';expId=null;sb.classList.remove('op');rnd()}
+function subIds(pid){var a=[pid];db.projects.filter(function(p){return!p.deleted&&p.parent_id===pid}).forEach(function(c){a=a.concat(subIds(c.id))});return a}
+function pieSvg(pid,sz){
+  var ids=subIds(pid),all=db.tasks.filter(function(t){return!t.deleted&&ids.indexOf(t.project_id)>=0&&(!t.tags||t.tags.indexOf('__h')<0)});
+  var pct=all.length?Math.round(all.filter(function(t){return t.completed}).length/all.length*100):0;
+  var r=6,c=2*Math.PI*r,off=c-(pct/100)*c;
+  return'<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 16 16" style="flex-shrink:0"><circle cx="8" cy="8" r="'+r+'" fill="none" stroke="#cbd5e1" stroke-width="1.8"/><circle cx="8" cy="8" r="'+r+'" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 8 8)"/></svg>';
+}
+function rndTree(pid,lvl){
+  return db.projects.filter(function(p){return!p.deleted&&(p.parent_id||null)===pid}).map(function(p){
+    return'<div class="nav-i '+(curV===p.id?'act':'')+'" style="padding-left:'+(10+lvl*14)+'px" onclick="go(\''+p.id+'\')">'+pieSvg(p.id,15)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p.title+'</span></div>'+rndTree(p.id,lvl+1);
+  }).join('');
+}
+function pOpts(pid,lvl,sel){
+  var s=lvl===0?'<option value="">Входящие (без проекта)</option>':'';
+  db.projects.filter(function(p){return!p.deleted&&(p.parent_id||null)===pid}).forEach(function(p){
+    s+='<option value="'+p.id+'" '+(sel===p.id?'selected':'')+'>'+'— '.repeat(lvl)+p.title+'</option>'+pOpts(p.id,lvl+1,sel);
+  });
+  return s;
+}
+function rnd(){
+  ['inbox','today','upcoming','anytime','logbook'].forEach(function(x){document.getElementById('n-'+x).classList.toggle('act',curV===x)});
+  pTree.innerHTML=rndTree(null,0);
+  var ps=db.projects.filter(function(x){return!x.deleted}),ts=db.tasks.filter(function(x){return!x.deleted}),td=tdS(),q=qIn.value.trim().toLowerCase();
+  var realTs=ts.filter(function(t){return!t.completed&&(!t.tags||t.tags.indexOf('__h')<0)});
+  document.getElementById('c-inbox').innerText=realTs.filter(function(t){return!t.project_id&&!t.due_date}).length||'';
+  document.getElementById('c-today').innerText=realTs.filter(function(t){return t.due_date&&t.due_date<=td}).length||'';
+  var pr=ps.find(function(x){return x.id===curV});
+  pEdB.classList.toggle('hid',!pr);hAddB.classList.toggle('hid',!pr);
+  var titles={inbox:'Входящие',today:'Сегодня',upcoming:'Планы',anytime:'Когда-нибудь',logbook:'Журнал'};
+  vPie.innerHTML=pr?pieSvg(pr.id,22):'';
+  vT.innerText=pr?pr.title:(titles[curV]||'Задачи');
+  var allTags=[];realTs.forEach(function(t){(t.tags||[]).forEach(function(g){if(g&&g!=='__h'&&allTags.indexOf(g)<0)allTags.push(g)})});
+  tBar.innerHTML=allTags.map(function(g){return'<span class="pill '+(tagF===g?'act':'')+'" onclick="tagF=(tagF===\''+g+'\'?\'\':\''+g+'\');rnd()">'+g+'</span>'}).join('');
+  var list=ts.filter(function(t){
+    var isH=t.tags&&t.tags.indexOf('__h')>=0;
+    if(isH)return pr&&t.project_id===pr.id;
+    if(q&&t.title.toLowerCase().indexOf(q)<0&&!(t.notes||'').toLowerCase().indexOf(q)<0)return false;
+    if(tagF&&(!t.tags||t.tags.indexOf(tagF)<0))return false;
+    if(curV==='logbook')return t.completed;
+    if(t.completed)return false;
+    if(curV==='inbox')return!t.project_id&&!t.due_date;
+    if(curV==='today')return t.due_date&&t.due_date<=td;
+    if(curV==='upcoming')return t.due_date&&t.due_date>td;
+    if(curV==='anytime')return!t.due_date;
+    return subIds(curV).indexOf(t.project_id)>=0;
+  }).sort(function(a,b){return pr?(a.updated_at-b.updated_at):(a.due_date||'9999').localeCompare(b.due_date||'9999')});
+  cnt.innerHTML=list.length?list.map(function(t){
+    if(t.tags&&t.tags.indexOf('__h')>=0){
+      return'<div class="hdg"><span onclick="var n=prompt(\'Название раздела:\',\''+t.title.replace(/'/g,"\\'")+'\');if(n){upT(\''+t.id+'\',{title:n})}">'+t.title+'</span><span style="color:var(--mut);font-size:12px;cursor:pointer" onclick="delT(\''+t.id+'\')">✕</span></div>';
+    }
+    if(expId===t.id){
+      var cks=Array.isArray(t.checklist)?t.checklist:new Array();
+      var ckH=cks.map(function(c,i){return'<div style="display:flex;align-items:center;gap:7px;padding:3px 0;font-size:13px"><input type="checkbox" '+(c.done?'checked':'')+' onchange="tglCk(\''+t.id+'\','+i+')" style="width:auto;margin:0"><span style="flex:1;'+(c.done?'text-decoration:line-through;color:var(--mut)':'')+'">'+c.t+'</span><span style="color:var(--mut);cursor:pointer" onclick="delCk(\''+t.id+'\','+i+')">✕</span></div>'}).join('');
+      var tgsStr=(t.tags||[]).filter(function(g){return g!=='__h'}).join(', ');
+      return'<div class="card-ed" onclick="event.stopPropagation()"><div style="display:flex;gap:10px"><div class="chk '+(t.completed?'dn':'')+'" onclick="tglT(\''+t.id+'\')">'+(t.completed?'✓':'')+'</div><div style="flex:1"><input class="ed-ti" value="'+t.title.replace(/"/g,'&quot;')+'" onchange="upT(\''+t.id+'\',{title:this.value})" placeholder="Задача"><textarea class="ed-no" rows="2" onchange="upT(\''+t.id+'\',{notes:this.value})" placeholder="Заметки">'+((t.notes||'').replace(/</g,'&lt;'))+'</textarea><div style="margin-bottom:8px">'+ckH+'<input placeholder="+ Пункт чек-листа (Enter)" onkeydown="if(event.key===\'Enter\'&&this.value.trim()){addCk(\''+t.id+'\',this.value.trim());this.value=\'\'}" style="border:none;background:transparent;padding:3px 0;font-size:12.5px;margin:0"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><select style="width:auto;flex:1;margin:0;font-size:12px" onchange="upT(\''+t.id+'\',{project_id:this.value||null})">'+pOpts(null,0,t.project_id)+'</select><input type="date" value="'+(t.due_date||'')+'" onchange="upT(\''+t.id+'\',{due_date:this.value||null})" style="width:130px;margin:0;font-size:12px"><select style="width:125px;margin:0;font-size:12px" onchange="upT(\''+t.id+'\',{repeat_rule:this.value||null})"><option value="">Без повтора</option><option value="day" '+(t.repeat_rule==='day'?'selected':'')+'>Каждый день</option><option value="week" '+(t.repeat_rule==='week'?'selected':'')+'>Раз в неделю</option><option value="month" '+(t.repeat_rule==='month'?'selected':'')+'>Раз в месяц</option></select></div><div style="display:flex;gap:6px;align-items:center;margin-top:6px"><input value="'+tgsStr.replace(/"/g,'&quot;')+'" onchange="upT(\''+t.id+'\',{tags:this.value.split(\',\').map(function(s){return s.trim()}).filter(Boolean)})" placeholder="Теги через запятую" style="margin:0;font-size:12px;flex:1"><button class="btn bg" style="color:#dc2626;padding:6px 10px" onclick="delT(\''+t.id+'\')">Удалить</button><button class="btn" style="padding:6px 12px" onclick="expId=null;rnd()">Готово</button></div></div></div></div>';
+    }
+    var pObj=ps.find(function(z){return z.id===t.project_id});
+    var cks=Array.isArray(t.checklist)?t.checklist:new Array();
+    var tgs=(t.tags||[]).filter(function(g){return g!=='__h'}).map(function(g){return'<span class="pill" style="font-size:10.5px;padding:1px 7px">'+g+'</span>'}).join(' ');
+    return'<div class="sw-w"><div class="sw-del" onclick="delT(\''+t.id+'\')">Удалить</div><div class="row" ontouchstart="sx=event.touches[0].clientX" ontouchend="var dx=event.changedTouches[0].clientX-sx;if(dx<-45)this.style.transform=\'translateX(-76px)\';else if(dx>25)this.style.transform=\'\'" onclick="if(this.style.transform){this.style.transform=\'\';return}expId=\''+t.id+'\';rnd()"><div class="chk '+(t.completed?'dn':'')+'" onclick="event.stopPropagation();tglT(\''+t.id+'\')">'+(t.completed?'✓':'')+'</div><div style="flex:1"><div style="font-weight:500;'+(t.completed?'text-decoration:line-through;color:var(--mut)':'')+'">'+t.title+'</div>'+(pObj&&!pr?'<div style="font-size:11.5px;color:var(--mut)">'+pObj.title+'</div>':'')+'<div style="margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--mut)">'+(t.due_date?'<span style="color:'+(t.due_date<=td&&!t.completed?'#e11d48':'#4b5563')+'">'+t.due_date+'</span>':'')+(t.repeat_rule?'<span>↻</span>':'')+(cks.length?'<span>'+cks.filter(function(c){return c.done}).length+'/'+cks.length+'</span>':'')+tgs+'</div></div></div></div>';
+  }).join(''):'<div style="text-align:center;color:var(--mut);margin-top:60px;font-size:13px">Список пуст</div>';
+}
+function upT(id,patch){var t=db.tasks.find(function(x){return x.id===id});if(!t)return;Object.assign(t,patch,{updated_at:Date.now()});svL();rnd();sync()}
+function tglT(id){var t=db.tasks.find(function(x){return x.id===id});if(!t)return;if(!t.completed&&t.repeat_rule){var d=new Date(t.due_date||tdS());if(t.repeat_rule==='day')d.setDate(d.getDate()+1);else if(t.repeat_rule==='week')d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);t.due_date=d.toISOString().split('T')[0]}else t.completed=!t.completed;t.updated_at=Date.now();if(expId===id)expId=null;svL();rnd();sync()}
+function delT(id){var t=db.tasks.find(function(x){return x.id===id});if(t){t.deleted=true;t.updated_at=Date.now()}if(expId===id)expId=null;svL();rnd();sync()}
+function addCk(id,txt){var t=db.tasks.find(function(x){return x.id===id});if(!t)return;if(!Array.isArray(t.checklist))t.checklist=new Array();t.checklist.push({t:txt,done:false});upT(id,{})}
+function tglCk(id,i){var t=db.tasks.find(function(x){return x.id===id});if(!t)return;t.checklist[i].done=!t.checklist[i].done;upT(id,{})}
+function delCk(id,i){var t=db.tasks.find(function(x){return x.id===id});if(!t)return;t.checklist.splice(i,1);upT(id,{})}
+function addTask(){var id=uuid(),isP=db.projects.some(function(p){return p.id===curV});db.tasks.push({id:id,title:'Новая задача',notes:'',project_id:isP?curV:null,due_date:curV==='today'?tdS():null,repeat_rule:null,tags:new Array(),checklist:new Array(),completed:false,updated_at:Date.now(),deleted:false});expId=id;svL();rnd();sync()}
+function addHdg(){var n=prompt('Название раздела (например: Подготовка):');if(!n||!n.trim())return;db.tasks.push({id:uuid(),title:n.trim(),notes:'',project_id:curV,due_date:null,repeat_rule:null,tags:['__h'],checklist:new Array(),completed:false,updated_at:Date.now(),deleted:false});svL();rnd();sync()}
+function newPrj(){var n=prompt('Название нового проекта:');if(!n||!n.trim())return;var isP=db.projects.some(function(p){return p.id===curV});var par=isP&&confirm('Сделать подпроектом внутри «'+vT.innerText+'»?')?curV:null;var id=uuid();db.projects.push({id:id,title:n.trim(),parent_id:par,updated_at:Date.now(),deleted:false});curV=id;svL();rnd();sync()}
+function edPrj(){var p=db.projects.find(function(x){return x.id===curV});if(!p)return;var n=prompt('Переименовать проект (или введите УДАЛИТЬ):',p.title);if(!n)return;if(n.trim().toUpperCase()==='УДАЛИТЬ'){p.deleted=true;p.updated_at=Date.now();curV='inbox'}else{p.title=n.trim();p.updated_at=Date.now()}svL();rnd();sync()}
+</script>
+</body>
+</html>
