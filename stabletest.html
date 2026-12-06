@@ -5,53 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Конюшня">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f8f9fb'/><rect x='8' y='8' width='84' height='84' rx='18' fill='%231b4332' fill-opacity='0.1' stroke='%231b4332' stroke-opacity='0.25' stroke-width='2'/><path d='M32 30v26a18 18 0 0036 0V30' fill='none' stroke='%231b4332' stroke-width='7' stroke-linecap='round'/><circle cx='32' cy='24' r='3.5' fill='%231b4332'/><circle cx='68' cy='24' r='3.5' fill='%231b4332'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23e2e8f0'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23bg)'/><path d='M36 74c2-14 0-26 6-36 3-5 11-11 16-14l4-6 3 7c5 3 8 8 9 14 1 6-2 11-7 12-4 1-7-1-9-3-2 7-1 16 2 26' fill='none' stroke='%231b4332' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <title>Конюшня</title>
 <style>
-:root{--bg:#f8f9fb;--card:#ffffff;--txt:#18181b;--mut:#71717a;--acc:#1b4332;--bdr:rgba(24,24,27,0.08)}
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.top{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);padding:12px 16px;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center}
-.top h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.3px}
-.main{flex:1;overflow:auto;padding:14px 14px 96px}
-.bnav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--bdr);display:flex;padding:6px 2px calc(9px + env(safe-area-inset-bottom))}
-.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--mut);cursor:pointer}
-.bi.act{color:#18181b;font-weight:700}
-.sq{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
-.g-nv{color:#1e3a8a;background:rgba(30,58,138,0.10);border:1px solid rgba(30,58,138,0.22)}
-.g-gd{color:#9a3412;background:rgba(154,52,18,0.10);border:1px solid rgba(154,52,18,0.22)}
-.g-em{color:#14532d;background:rgba(20,83,45,0.11);border:1px solid rgba(20,83,45,0.24)}
-.g-bd{color:#881337;background:rgba(136,19,55,0.10);border:1px solid rgba(136,19,55,0.22)}
-.g-sl{color:#334155;background:rgba(51,65,85,0.10);border:1px solid rgba(51,65,85,0.22)}
+:root{--bg:#f6f7f9;--card:rgba(255,255,255,.92);--txt:#111827;--mut:#6b7280;--acc:#1b4332;--bdr:rgba(17,24,39,.07)}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(160deg,#fbfbfc 0%,#f1f3f6 100%);color:var(--txt);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{background:rgba(255,255,255,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:14px 18px;border-bottom:.5px solid var(--bdr);display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:20px;font-weight:700;margin:0;letter-spacing:-.4px}
+.main{flex:1;overflow:auto;padding:14px 16px 104px}
+.bnav{background:rgba(255,255,255,.84);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:.5px solid var(--bdr);display:flex;padding:8px 4px calc(10px + env(safe-area-inset-bottom))}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:500;color:var(--mut);cursor:pointer;transition:all .2s}
+.bi.act{color:var(--txt);font-weight:600}
+.sq{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+.bi.act .sq{transform:translateY(-1px) scale(1.04);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.g-nv{color:#1d4ed8;background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(29,78,216,.05));border:.5px solid rgba(59,130,246,.28)}
+.g-gd{color:#b45309;background:linear-gradient(135deg,rgba(245,158,11,.17),rgba(180,83,9,.05));border:.5px solid rgba(245,158,11,.28)}
+.g-em{color:#15803d;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(21,128,61,.05));border:.5px solid rgba(34,197,94,.28)}
+.g-bd{color:#be123c;background:linear-gradient(135deg,rgba(244,63,94,.16),rgba(190,18,60,.05));border:.5px solid rgba(244,63,94,.28)}
+.g-sl{color:#334155;background:linear-gradient(135deg,rgba(100,116,139,.16),rgba(51,65,85,.05));border:.5px solid rgba(100,116,139,.28)}
 .pills{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.pill{padding:6px 12px;border-radius:10px;background:var(--card);font-size:12px;font-weight:600;border:1px solid var(--bdr);cursor:pointer}
-.pill.act{background:var(--acc);color:#fff;border-color:var(--acc)}
-.card{background:var(--card);border-radius:14px;padding:13px 15px;margin-bottom:9px;border:1px solid var(--bdr)}
-.tbl-w{overflow-x:auto;background:var(--card);border-radius:14px;border:1px solid var(--bdr)}
+.pill{padding:6px 12px;border-radius:10px;background:var(--card);font-size:12px;font-weight:600;border:.5px solid var(--bdr);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+.pill.act{background:var(--acc);color:#fff;border-color:transparent}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px;border:.5px solid var(--bdr);box-shadow:0 2px 10px rgba(0,0,0,.025)}
+.tbl-w{overflow-x:auto;background:var(--card);border-radius:16px;border:.5px solid var(--bdr);box-shadow:0 2px 10px rgba(0,0,0,.025)}
 table{width:100%;min-width:680px;border-collapse:collapse;font-size:12px}
-th,td{border:1px solid var(--bdr);padding:5px;vertical-align:top}
-th{background:#f8f9fb;font-weight:600;position:sticky;top:0;z-index:2}
-.hr{width:46px;text-align:center;color:var(--mut);font-weight:600;background:#f8f9fb}
-.ev{padding:5px 7px;border-radius:7px;color:#fff;margin-bottom:3px;font-size:11px;line-height:1.25;cursor:pointer}
-.fab{position:fixed;right:20px;bottom:calc(74px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:26px;background:var(--acc);color:#fff;border:none;font-size:26px;box-shadow:0 4px 14px rgba(27,67,50,.28);z-index:20}
-.mod{position:fixed;inset:0;background:rgba(24,24,27,.35);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-.sh{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:90dvh;overflow-y:auto}
-input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bdr);background:#f8f9fb;font-size:14px;margin-bottom:9px}
-.btn{background:var(--acc);color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer}
-.bg{background:#f4f4f5;color:var(--txt)}
+th,td{border:.5px solid var(--bdr);padding:5px;vertical-align:top}
+th{background:rgba(248,250,252,.9);font-weight:600;position:sticky;top:0;z-index:2;color:#374151}
+.hr{width:46px;text-align:center;color:var(--mut);font-weight:600;background:rgba(248,250,252,.9)}
+.ev{padding:5px 8px;border-radius:8px;color:#fff;margin-bottom:3px;font-size:11px;line-height:1.25;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.fab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:27px;background:linear-gradient(135deg,#2d6a4f,#1b4332);color:#fff;border:none;font-size:26px;font-weight:300;box-shadow:0 6px 18px rgba(27,67,50,.3);z-index:20}
+.mod{position:fixed;inset:0;background:rgba(17,24,39,.32);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sh{background:#fff;width:100%;max-width:500px;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:90dvh;overflow-y:auto;box-shadow:0 -4px 24px rgba(0,0,0,.08)}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:11px;border:.5px solid rgba(17,24,39,.12);background:rgba(249,250,251,.85);font-size:14px;margin-bottom:9px;color:var(--txt)}
+.btn{background:linear-gradient(135deg,#2d6a4f,#1b4332);color:#fff;border:none;padding:11px 15px;border-radius:11px;font-weight:600;font-size:13px;cursor:pointer}
+.bg{background:rgba(243,244,246,.9);color:var(--txt);border:.5px solid var(--bdr)}
 .hid{display:none!important}
-.abox{max-width:350px;margin:50px auto;background:#fff;padding:24px;border-radius:18px;border:1px solid var(--bdr)}
-.ck-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bdr);font-size:13px}
-.ck-b{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--acc);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.abox{max-width:350px;margin:60px auto;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(248,250,252,.85));backdrop-filter:blur(16px);padding:26px;border-radius:22px;border:.5px solid rgba(17,24,39,.1);box-shadow:0 12px 32px rgba(0,0,0,.05)}
+.ck-r{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid var(--bdr);font-size:13px}
+.ck-b{width:20px;height:20px;border-radius:6px;border:1.2px solid var(--acc);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .ck-b.dn{background:var(--acc);color:#fff}
 </style>
 </head>
 <body>
-<div id="aV" class="abox"><h2 style="margin-top:0">Вход в конюшню</h2><input id="em" type="email" placeholder="Ваш Email"><input id="pw" type="password" placeholder="Пароль (от 6 символов)"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="auth('in')">Войти</button><button class="btn bg" style="flex:1" onclick="auth('up')">Регистрация</button></div><div id="aE" style="color:#dc2626;font-size:13px;margin-top:8px"></div></div>
-<div id="app" class="hid" style="display:flex;flex-direction:column;height:100%"><div class="top"><h1 id="vT">Расписание</h1><div style="display:flex;gap:12px;align-items:center"><span id="sS" style="font-size:12px;color:var(--mut);cursor:pointer" onclick="sync()">В сети</span><span style="font-size:12px;color:var(--mut);cursor:pointer" onclick="logout()">Выйти</span></div></div><div class="main" id="cnt"></div><button class="fab" onclick="onFab()">+</button><div class="bnav"><div class="bi act" id="t-sched" onclick="setTab('sched')"><div class="sq g-nv"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>Расписание</div><div class="bi" id="t-horses" onclick="setTab('horses')"><div class="sq g-gd"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 4v10a6 6 0 0012 0V4"/><circle cx="6" cy="4" r="1"/><circle cx="18" cy="4" r="1"/></svg></div>Лошади</div><div class="bi" id="t-vet" onclick="setTab('vet')"><div class="sq g-em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg></div>Ветеринария</div><div class="bi" id="t-comp" onclick="setTab('comp')"><div class="sq g-bd"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 9H4a2 2 0 01-2-2V5h4M18 9h2a2 2 0 002-2V5h-4M6 4h12v6a6 6 0 01-12 0V4zM12 16v4M8 20h8"/></svg></div>Турниры</div><div class="bi" id="t-list" onclick="setTab('list')"><div class="sq g-sl"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>Списки</div></div></div>
+<div id="aV" class="abox"><h2 style="margin:0 0 6px;font-size:21px;letter-spacing:-.4px">Вход в конюшню</h2><p style="margin:0 0 16px;font-size:13px;color:var(--mut)">Единое пространство для расписания и лошадей</p><input id="em" type="email" placeholder="Ваш Email"><input id="pw" type="password" placeholder="Пароль (от 6 символов)"><div style="display:flex;gap:8px;margin-top:4px"><button class="btn" style="flex:1" onclick="auth('in')">Войти</button><button class="btn bg" style="flex:1" onclick="auth('up')">Регистрация</button></div><div id="aE" style="color:#dc2626;font-size:13px;margin-top:8px"></div></div>
+
+<div id="app" class="hid" style="display:flex;flex-direction:column;height:100%">
+  <div class="top"><h1 id="vT">Расписание</h1><div style="display:flex;gap:12px;align-items:center"><span id="sS" style="font-size:12px;color:var(--mut);cursor:pointer" onclick="sync()">В сети</span><span style="font-size:12px;color:var(--mut);cursor:pointer" onclick="logout()">Выйти</span></div></div>
+  <div class="main" id="cnt"></div>
+  <button class="fab" onclick="onFab()">+</button>
+  <div class="bnav">
+    <div class="bi act" id="t-sched" onclick="setTab('sched')"><div class="sq g-nv"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="4" fill="currentColor" fill-opacity=".12"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8.5" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/></svg></div>Расписание</div>
+    <div class="bi" id="t-horses" onclick="setTab('horses')"><div class="sq g-gd"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20.5c.8-4.5.2-8.2 2.2-11.5 1.1-1.8 3.6-3.6 5.3-4.6l1.3-2.1 1 2.4c1.8 1 2.9 2.7 3.2 4.8.3 2-.7 3.7-2.4 4-1.4.3-2.4-.3-3.1-1-.7 2.4-.4 5.3.7 8z" fill="currentColor" fill-opacity=".12"/><circle cx="15.2" cy="7.5" r=".9" fill="currentColor"/></svg></div>Лошади</div>
+    <div class="bi" id="t-vet" onclick="setTab('vet')"><div class="sq g-em"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.2 4 9.2A4.7 4.7 0 0112 5.8a4.7 4.7 0 018 3.4c0 6-8 11.3-8 11.3z" fill="currentColor" fill-opacity=".12"/><path d="M12 9v5M9.5 11.5h5"/></svg></div>Ветеринария</div>
+    <div class="bi" id="t-comp" onclick="setTab('comp')"><div class="sq g-bd"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 01-10 0V4z" fill="currentColor" fill-opacity=".12"/><path d="M7 6H4.5A1.5 1.5 0 003 7.5v1A2.5 2.5 0 005.5 11H7M17 6h2.5A1.5 1.5 0 0121 7.5v1a2.5 2.5 0 01-2.5 2.5H17M12 15v4.5M8.5 19.5h7"/></svg></div>Турниры</div>
+    <div class="bi" id="t-list" onclick="setTab('list')"><div class="sq g-sl"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" fill-opacity=".12"/><path d="M8.5 12l2.3 2.3 4.7-4.8"/></svg></div>Списки</div>
+  </div>
+</div>
+
 <div id="mS" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh"><h3 id="msH" style="margin-top:0">Запись в расписание</h3><select id="sH"></select><div style="display:flex;gap:8px"><input id="sD" type="date"><input id="sT" type="time" value="10:00"></div><select id="sA"><option>Тренировка</option><option>Корда</option><option>Шагалка / выгул</option><option>Старт</option><option>Ветпроцедура</option></select><input id="sN" placeholder="Заметка"><div style="display:flex;gap:8px"><button id="sDB" class="btn bg hid" style="color:#dc2626" onclick="delS()">Удалить</button><button class="btn" style="flex:1" onclick="svS()">Сохранить</button></div></div></div>
+
 <div id="mH" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh"><h3 id="mhH" style="margin-top:0">Лошадь</h3><input id="hN" placeholder="Кличка лошади"><div style="display:flex;gap:8px"><input id="hY" placeholder="Год рожд. / порода"><input id="hC" type="color" value="#1b4332" style="width:70px;height:42px;padding:3px"></div><textarea id="hF" rows="2" placeholder="Кормление и подкормки"></textarea><textarea id="hNo" rows="2" placeholder="Особенности и заметки"></textarea><div style="display:flex;gap:8px"><button id="hDB" class="btn bg hid" style="color:#dc2626" onclick="delH()">Удалить</button><button class="btn" style="flex:1" onclick="svH()">Сохранить</button></div></div></div>
-<div id="mE" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh"><h3 id="meH" style="margin-top:0">Запись</h3><select id="eH"></select><select id="eCat" onchange="tglCk()"></select><input id="eTi" placeholder="Название"><div id="eDtW" style="display:flex;gap:8px"><div style="flex:1"><small style="color:var(--mut)">Дата:</small><input id="eD" type="date"></div><div id="eNDw" style="flex:1"><small style="color:var(--mut)">След. срок:</small><input id="eND" type="date"></div></div><input id="eR" class="hid" placeholder="Результат"><div id="eCkW" class="hid" style="background:#f8f9fb;padding:10px;border-radius:10px;border:1px solid var(--bdr);margin-bottom:9px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:12px">Пункты / График инъекций</b><button type="button" class="btn bg" style="padding:4px 8px;font-size:11px" onclick="genInj()">+ 5 уколов через день</button></div><div id="eCkL"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="ckT" placeholder="Пункт (напр. Укол 1)" style="margin:0"><input id="ckD" type="date" style="margin:0;width:130px"><button type="button" class="btn" style="padding:8px 12px" onclick="addCk()">+</button></div></div><input id="eNo" placeholder="Примечание"><div style="display:flex;gap:8px"><button id="eDB" class="btn bg hid" style="color:#dc2626" onclick="delE()">Удалить</button><button class="btn" style="flex:1" onclick="svE()">Сохранить</button></div></div></div>
+
+<div id="mE" class="mod hid" onclick="if(event.target===this)clM()"><div class="sh"><h3 id="meH" style="margin-top:0">Запись</h3><select id="eH"></select><select id="eCat" onchange="tglCk()"></select><input id="eTi" placeholder="Название"><div id="eDtW" style="display:flex;gap:8px"><div style="flex:1"><small style="color:var(--mut)">Дата:</small><input id="eD" type="date"></div><div id="eNDw" style="flex:1"><small style="color:var(--mut)">След. срок:</small><input id="eND" type="date"></div></div><input id="eR" class="hid" placeholder="Результат"><div id="eCkW" class="hid" style="background:#f8f9fb;padding:11px;border-radius:12px;border:.5px solid var(--bdr);margin-bottom:9px"><div id="injBar" style="display:flex;align-items:center;gap:5px;margin-bottom:8px;font-size:12px"><span>Курс:</span><input id="injN" type="number" value="3" min="1" max="30" style="width:48px;padding:5px;margin:0;text-align:center"><span>раз каждые</span><input id="injD" type="number" value="2" min="1" max="60" style="width:48px;padding:5px;margin:0;text-align:center"><span>дн.</span><button type="button" class="btn bg" style="padding:5px 9px;font-size:11px;margin-left:auto" onclick="genInj()">Заполнить</button></div><div id="eCkL"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="ckT" placeholder="Пункт" style="margin:0"><input id="ckD" type="date" style="margin:0;width:128px"><button type="button" class="btn" style="padding:8px 12px" onclick="addCk()">+</button></div></div><input id="eNo" placeholder="Примечание"><div style="display:flex;gap:8px"><button id="eDB" class="btn bg hid" style="color:#dc2626" onclick="delE()">Удалить</button><button class="btn" style="flex:1" onclick="svE()">Сохранить</button></div></div></div>
 <script>
 var U='https://dxjhadppxholxympniqp.'+'supabase.co',K='sb_publishable_HdIxYSg5RsYDISWOIP2OPw_dGF_k7Rh';
 var tk=localStorage.getItem('h_tk')||'',uid_=localStorage.getItem('h_uid')||'',tab='sched',wk=0,flt='all',cHorse=null,edId=null,curCk=[];
@@ -122,8 +138,8 @@ function rnd(){
       var hSc=sc.filter(function(x){return x.horse_id===h.id}).sort(function(a,b){return b.day_date.localeCompare(a.day_date)}).slice(0,10);
       cnt.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:10px"><button class="btn bg" style="padding:6px 10px" onclick="cHorse=null;rnd()">← Все лошади</button><button class="btn bg" style="padding:6px 10px" onclick="opH(\''+h.id+'\')">Изменить</button></div>'
         +'<details class="card" open><summary style="font-weight:700;cursor:pointer">Паспорт и кормление</summary><div style="font-size:13px;margin-top:8px;line-height:1.5"><b>Год / порода:</b> '+(h.birth_year||'—')+'<br><b>Кормление:</b> '+(h.feeding||'—')+'<br><b>Заметки:</b> '+(h.notes||'—')+'</div></details>'
-        +'<details class="card"><summary style="font-weight:700;cursor:pointer">Медкарта и турниры ('+hEv.length+')</summary><div style="margin-top:8px">'+(hEv.length?hEv.map(function(x){return'<div style="padding:6px 0;border-bottom:1px solid var(--bdr);font-size:13px"><b>'+x.category+': '+x.title+'</b> ('+x.event_date+')'+(x.next_date?' → След: '+x.next_date:'')+(x.result_text?' • Итог: '+x.result_text:'')+'</div>'}).join(''):'<small style="color:var(--mut)">Записей пока нет</small>')+'</div></details>'
-        +'<details class="card"><summary style="font-weight:700;cursor:pointer">Тренировки в расписании ('+hSc.length+')</summary><div style="margin-top:8px">'+(hSc.length?hSc.map(function(x){return'<div style="padding:6px 0;border-bottom:1px solid var(--bdr);font-size:13px">'+x.day_date+' <b>'+x.time_str+'</b> — '+x.activity+'</div>'}).join(''):'<small style="color:var(--mut)">В расписании пусто</small>')+'</div></details>';
+        +'<details class="card"><summary style="font-weight:700;cursor:pointer">Медкарта и турниры ('+hEv.length+')</summary><div style="margin-top:8px">'+(hEv.length?hEv.map(function(x){return'<div style="padding:6px 0;border-bottom:.5px solid var(--bdr);font-size:13px"><b>'+x.category+': '+x.title+'</b> ('+x.event_date+')'+(x.next_date?' → След: '+x.next_date:'')+(x.result_text?' • Итог: '+x.result_text:'')+'</div>'}).join(''):'<small style="color:var(--mut)">Записей пока нет</small>')+'</div></details>'
+        +'<details class="card"><summary style="font-weight:700;cursor:pointer">Тренировки в расписании ('+hSc.length+')</summary><div style="margin-top:8px">'+(hSc.length?hSc.map(function(x){return'<div style="padding:6px 0;border-bottom:.5px solid var(--bdr);font-size:13px">'+x.day_date+' <b>'+x.time_str+'</b> — '+x.activity+'</div>'}).join(''):'<small style="color:var(--mut)">В расписании пусто</small>')+'</div></details>';
     }
   }else{
     var isV=tab==='vet',isC=tab==='comp';
@@ -135,7 +151,7 @@ function rnd(){
       var hr=hs.find(function(z){return z.id===x.horse_id});
       var due=x.next_date&&x.next_date<=td;
       var cks=Array.isArray(x.checklist)?x.checklist:[];
-      var ckHtml=cks.length?'<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--bdr)" onclick="event.stopPropagation()">'+cks.map(function(c,i){return'<div class="ck-r"><span class="ck-b '+(c.done?'dn':'')+'" onclick="tglCkItem(\''+x.id+'\','+i+')">'+(c.done?'✓':'')+'</span><span style="flex:1;'+(c.done?'text-decoration:line-through;color:var(--mut)':'')+'">'+c.t+'</span><small style="color:var(--mut)">'+(c.d||'')+'</small></div>'}).join('')+'</div>':'';
+      var ckHtml=cks.length?'<div style="margin-top:8px;padding-top:6px;border-top:.5px solid var(--bdr)" onclick="event.stopPropagation()">'+cks.map(function(c,i){return'<div class="ck-r"><span class="ck-b '+(c.done?'dn':'')+'" onclick="tglCkItem(\''+x.id+'\','+i+')">'+(c.done?'✓':'')+'</span><span style="flex:1;'+(c.done?'text-decoration:line-through;color:var(--mut)':'')+'">'+c.t+'</span><small style="color:var(--mut)">'+(c.d||'')+'</small></div>'}).join('')+'</div>':'';
       return'<div class="card" style="cursor:pointer;border-left:4px solid '+(hr?hr.color:'#1b4332')+'" onclick="opE(\''+x.id+'\')"><div style="display:flex;justify-content:space-between"><b>'+(hr?hr.name:'Общий список')+' • '+x.category+'</b><small style="color:var(--mut)">'+x.event_date+'</small></div><div style="font-size:14px;margin-top:4px">'+x.title+'</div>'+(x.next_date?'<div style="font-size:12px;margin-top:4px;font-weight:600;color:'+(due?'#dc2626':'#15803d')+'">След. срок: '+x.next_date+'</div>':'')+(x.result_text?'<div style="font-size:12px;margin-top:4px;color:#881337;font-weight:600">Итог: '+x.result_text+'</div>':'')+ckHtml+'</div>';
     }).join(''):'<div style="text-align:center;color:var(--mut);margin-top:30px">Нажмите + внизу, чтобы добавить запись</div>');
   }
@@ -171,10 +187,10 @@ function svH(){
   svL();clM();rnd();sync();
 }
 function delH(){var x=db.horses.find(function(z){return z.id===edId});if(x&&confirm('Удалить лошадь?')){x.deleted=true;x.updated_at=Date.now();cHorse=null}svL();clM();rnd();sync()}
-function rndCkE(){eCkL.innerHTML=curCk.map(function(c,i){return'<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--bdr)"><span>'+(i+1)+'. '+c.t+' <b>'+(c.d||'')+'</b></span><span style="color:#dc2626;cursor:pointer" onclick="curCk.splice('+i+',1);rndCkE()">✕</span></div>'}).join('')}
+function rndCkE(){eCkL.innerHTML=curCk.map(function(c,i){return'<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:.5px solid var(--bdr)"><span>'+(i+1)+'. '+c.t+' <b>'+(c.d||'')+'</b></span><span style="color:#dc2626;cursor:pointer" onclick="curCk.splice('+i+',1);rndCkE()">✕</span></div>'}).join('')}
 function addCk(){if(!ckT.value.trim())return;curCk.push({t:ckT.value.trim(),d:ckD.value||'',done:false});ckT.value='';rndCkE()}
-function genInj(){var st=new Date(eD.value||tdS());for(var i=0;i<5;i++){var d=new Date(st);d.setDate(st.getDate()+i*2);curCk.push({t:'Инъекция '+(i+1),d:d.toISOString().split('T')[0],done:false})}rndCkE()}
-function tglCk(){var show=(tab==='list')||(tab==='vet'&&eCat.value==='Прочее');eCkW.classList.toggle('hid',!show);eNDw.classList.toggle('hid',tab!=='vet'||eCat.value==='Прочее')}
+function genInj(){var cnt_=Math.max(1,parseInt(injN.value)||3),step=Math.max(1,parseInt(injD.value)||1),st=new Date(eD.value||tdS());for(var i=0;i<cnt_;i++){var d=new Date(st);d.setDate(st.getDate()+i*step);curCk.push({t:'Процедура '+(i+1),d:d.toISOString().split('T')[0],done:false})}rndCkE()}
+function tglCk(){var show=(tab==='list')||(tab==='vet'&&eCat.value==='Прочее');eCkW.classList.toggle('hid',!show);injBar.classList.toggle('hid',tab!=='vet');eNDw.classList.toggle('hid',tab!=='vet'||eCat.value==='Прочее')}
 function opE(id){
   var isL=tab==='list',isV=tab==='vet';
   if(!isL&&!db.horses.filter(function(x){return!x.deleted}).length){alert('Сначала добавьте лошадь во вкладке Лошади');setTab('horses');opH();return}
@@ -201,4 +217,3 @@ function clM(){mS.classList.add('hid');mH.classList.add('hid');mE.classList.add(
 </script>
 </body>
 </html>
- 
