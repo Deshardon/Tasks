@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Кодировка, чтобы русские буквы не превращались в иероглифы -->
+  <meta charset="utf-8">
+  <!-- Адаптация под экран iPhone и iPad -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учебный тренажёр</title>
+
+  <!-- Секция CSS: отвечает за внешний вид, цвета и отступы -->
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      background: #f5f6f8;
+      color: #1d1d1f;
+      padding: 20px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .row {
+      display: flex; /* Ставит поле ввода и кнопку в один ряд */
+      gap: 8px;      /* Расстояние между ними */
+      margin-bottom: 16px;
+    }
+    input {
+      flex: 1;       /* Растягивает поле на всю свободную ширину */
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+    }
+    button {
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: none;
+      background: #14532d; /* Благородный изумрудный цвет */
+      color: white;
+      cursor: pointer;
+    }
+    .card {
+      background: white;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between; /* Текст слева, крестик справа */
+      align-items: center;
+      border: 1px solid #e5e7eb;
+    }
+    .del {
+      color: #ef4444;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Секция HTML: видимые элементы на экране -->
+  <h2>🐴 Мои лошади (Песочница)</h2>
+
+  <div class="row">
+    <input id="nameInput" placeholder="Введи кличку...">
+    <button onclick="addHorse()">Добавить</button>
+  </div>
+
+  <!-- Сюда JavaScript будет сам подставлять карточки лошадей -->
+  <div id="list"></div>
+
+  <!-- Секция JavaScript: мозг и память приложения -->
+  <script>
+    // 1. Загружаем список из памяти браузера (если там пусто — берём пустой массив [])
+    let horses = JSON.parse(localStorage.getItem('learn_horses') || '[]');
+
+    // 2. Функция, которая рисует карточки на экране
+    function render() {
+      const box = document.getElementById('list');
+      
+      // Пробегаем по каждой кличке в списке и превращаем её в HTML-карточку
+      box.innerHTML = horses.map((name, index) => `
+        <div class="card">
+          <span><b>${name}</b></span>
+          <span class="del" onclick="removeHorse(${index})">✕</span>
+        </div>
+      `).join('');
+    }
+
+    // 3. Функция добавления новой лошади
+    function addHorse() {
+      const input = document.getElementById('nameInput');
+      const text = input.value.trim(); // Убираем случайные пробелы по краям
+
+      if (!text) return; // Если ничего не ввели — останавливаемся
+
+      horses.push(text); // Кладем кличку в конец списка
+      saveAndRender();   // Сохраняем и обновляем экран
+      input.value = '';  // Очищаем поле ввода
+    }
+
+    // 4. Функция удаления лошади по её номеру (index) в списке
+    function removeHorse(index) {
+      horses.splice(index, 1); // Вырезаем 1 элемент на позиции index
+      saveAndRender();
+    }
+
+    // 5. Общая функция: сохранить в память телефона и перерисовать экран
+    function saveAndRender() {
+      localStorage.setItem('learn_horses', JSON.stringify(horses));
+      render();
+    }
+
+    // Запускаем отрисовку сразу при открытии страницы
+    render();
+  </script>
+
+</body>
+</html>
