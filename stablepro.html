@@ -248,8 +248,10 @@ function opE(id,fSec,fHid){
 function svE(){
   if(!eTi.value.trim()){alert('Введите название');return}
   var sc=eH.dataset.sec||tab,isC=sc==='comp';
-  if(isC&&trH.value&&(trN.value.trim()||!curTr.length))addTrH();
   var ob={id:edId||uuid(),horse_id:isC?null:(eH.value||null),section:sc,category:isC?'Турнир':eCat.value,title:eTi.value.trim(),event_date:eD.value||tdS(),next_date:eND.value||'',result_text:'',notes:eNo.value.trim(),checklist:isC?curTr:curCk,updated_at:Date.now(),deleted:false};
+  if(edId){var i=db.events.findIndex(function(x){return x.id===edId});db.events[i]=Object.assign(db.events[i],ob)}else db.events.push(ob);
+  svL();clM();rnd();sync();
+}
 function delE(){delById('events',edId);clM()}
 async function opAcc(hid){
   edId=hid;aList.innerHTML='<small style="color:var(--mut)">Загрузка...</small>';mA.classList.remove('hid');
